@@ -1,21 +1,30 @@
-use bevy::prelude::*;
+use bevy::{feathers::FeathersPlugins, prelude::*};
 
 mod components;
+mod editor_ui;
 mod enums;
 mod prefabs;
-mod widgets;
 
 fn main() {
     App::new()
-        .add_plugins(DefaultPlugins)
-        .add_systems(Startup, scene.spawn())
+        .add_plugins((DefaultPlugins, FeathersPlugins))
+        .add_systems(Startup, setup)
         .run();
+}
+
+fn setup(mut commands: Commands) {
+    commands.spawn_scene(editor_ui::root::root());
+    commands.spawn_scene_list(scene());
 }
 
 fn scene() -> impl SceneList {
     bsn_list! {
-        Mesh3d(asset_value(Rectangle::new(5.0, 5.0)))
-        Transform::default()
+        @prefabs::part::spawn()
+        MeshMaterial3d::<StandardMaterial>(asset_value(Color::WHITE))
+        Transform {
+            scale: Vec3::new(4.0, 1.0, 7.0),
+            translation: Vec3::new(0.0, -0.5, 0.0)
+        }
         --
         @prefabs::part::spawn()
         Transform::from_xyz(0.0, 0.5, 0.0)

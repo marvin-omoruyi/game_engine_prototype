@@ -11,5 +11,6 @@ pub fn spawn() -> impl Scene {
         }
         Colour4::default()
         Mesh3d(asset_value(Cuboid::new(1.0, 1.0, 1.0)))
+        MeshMaterial3d::<StandardMaterial>(asset_value(Color::srgb_u8(20, 40, 40)))
     }
 }
