@@ -22,7 +22,7 @@ pub fn root() -> impl Scene {
         ThemeBackgroundColor(tokens::WINDOW_BG)
 
         Children [
-
+            {properties::get_scene_list()}
         ]
     }
 }

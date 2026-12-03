@@ -4,8 +4,40 @@ You can't fly without feathers, so let's learn how to fly today!
 
 The core idea we need to understand how we can use feathers is that feathers, at the end of the day, is simply an implementation of `bevy_ui_widgets`. It's effectively someone's opinion on how UI (for the future Bevy editor) should look and behave. If you have used `bevy_ui_widgets` before, this should feel especially familiar by the end of this overview. Because feathers is an implementation of `bevy_ui_widgets`, the scenes that the crate features can be directly referenced and used, with minimal hassle. If this doesn't make sense then soz my bad but you will see what I mean as we continue.
 
+## IMPORTANT
+
+This is for v0.20 of Bevy. Versions before or after may not work the same as what I am about to cover. You should have basic knowledge on how to use the Bevy engine, but you do not need to be even close to an expert!
+
+To make sure this works properly, you must make sure all of this is complete;
+
+- Add bevy_feathers as a feature of Bevy (`cargo add bevy --features bevy_feathers`)
+- Import `bevy::feathers::dark_theme::create_dark_theme` (we are going to use the dark theme, since as of v0.20 that's the only one)
+- Import `bevy::feathers::theme::{ThemeBackgroundColor, UiTheme}`
+- Insert resource `UiTheme(create_dark_theme())` into the App (`App::new().insert_resource(UiTheme(create_dark_theme()))`), along with anything else your app will use
+
 ## Controls
 
-Controls are presets for all of the interactable widgets. Things like buttons, textboxes, checkboxes, anything that can be directly manipulated or activated lives here. For me, I like to import all of them into the file using `*`, because doing them one by one is a p.i.t.a unless you're only using like 2 of them.
+**!! required modules:**
+`use bevy::feathers::{display::caption, controls::*}`
 
-Let's start with a button
+Controls are presets for all of the interactable widgets. Things like buttons, textboxes, checkboxes, anything that can be directly manipulated or activated lives here. For me, I like to import all of the controls into the file using `use bevy::feathers::controls::*`, because doing them one by one is a p.i.t.a unless you're only using like 2 of them. Make sure you have enabled the bevy_feathers feature and imported the modules, otherwise this (obviously) won't work.
+
+Let's start with a button.
+
+To make a button scene, we can use the bsn! macro, along with the control like so:
+
+```
+fn button() -> impl Scene {
+    bsn! {
+        @FeathersButton
+        Children [ @caption("Button") ]
+    }
+}
+```
+
+`@FeathersButton` is just referencing a scene that is already defined for us, describing how a button should look.
+`Children [ @caption("Button") ]` is just adding a feathers styled caption to our button.
+
+If we make a system containing `commands.spawn_scene(button())` and assign said system to the `Startup` schedule, it should look like a styled button!
+
+See, easy peasy!

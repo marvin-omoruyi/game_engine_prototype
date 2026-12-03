@@ -1,4 +1,7 @@
-use bevy::{feathers::FeathersPlugins, prelude::*};
+use bevy::{
+    feathers::{FeathersPlugins, dark_theme::create_dark_theme, theme::UiTheme},
+    prelude::*,
+};
 
 mod components;
 mod editor_ui;
@@ -9,6 +12,7 @@ fn main() {
     App::new()
         .add_plugins((DefaultPlugins, FeathersPlugins))
         .add_systems(Startup, setup)
+        .insert_resource(UiTheme(create_dark_theme()))
         .run();
 }
 
