@@ -48,16 +48,14 @@ fn component_subpane(name: &str) -> impl Scene {
         Children [
             @subpane_header()
             Children [ @label(name)]
-
             --
-
             @subpane_body()
             Children [
                 {utils::vec3_input_prefab("Translation")}
                 --
                 {utils::vec3_input_prefab("Scale")}
                 --
-                {utils::vec3_input_prefab("Rotation")}
+                {utils::vec4_input_prefab("Quaternion")}
             ]
         ]
     }
