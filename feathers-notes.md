@@ -15,6 +15,35 @@ To make sure this works properly, you must make sure all of this is complete;
 - Import `bevy::feathers::theme::{ThemeBackgroundColor, UiTheme}`
 - Insert resource `UiTheme(create_dark_theme())` into the App (`App::new().insert_resource(UiTheme(create_dark_theme()))`), along with anything else your app will use
 
+## The basics
+
+Firstly, we must make a frame. This frame will be what we use to insert and organise the widgets we will be using. I am using a really simple prefab I just made, just so we can make frames easily, without writing this boilerplate every time. If you put this in its own file, make sure it is made a module, and that `frame()` is public, otherwise the method will be inaccessible outside of where it is defined.
+
+```
+use bevy::{
+    feathers::{theme::ThemeBackgroundColor, tokens},
+    prelude::*,
+};
+
+// implementing a basic frame. We use the Node component, and then the 'ThemeBackgroundColor' and input the window
+// background colour, so that if the theme changes, the background colour will change automatically without us needing
+// to change it ourselves. Very cool!
+pub fn frame() -> impl Scene {
+    bsn! {
+        Node {
+            width: Val::Percent(100.),
+            height: Val::Percent(100.),
+            align_items: AlignItems::FlexStart,
+            justify_content: JustifyContent::FlexStart,
+            display: Display::Flex
+        }
+        ThemeBackgroundColor(tokens::WINDOW_BG)
+    }
+}
+
+```
+
+
 ## Controls
 
 **!! required modules:**
