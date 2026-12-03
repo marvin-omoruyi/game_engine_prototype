@@ -1,0 +1,4 @@
+enum PartShape {
+    Cuboid,
+    Ellipsoid,
+}
